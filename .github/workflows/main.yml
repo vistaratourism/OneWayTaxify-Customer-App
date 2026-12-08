@@ -33,7 +33,7 @@ jobs:
           mkdir www
           cp "customer-app (1).html" www/index.html
           npm init -y
-          npm install @capacitor/core@7 @capacitor/android@7
+          npm install @capacitor/core@7 @capacitor/android@@latest
           npm install --save-dev @capacitor/cli@7
           echo '{"appId":"com.onewaytaxify.customer","appName":"OneWayTaxify Customer","webDir":"www"}' > capacitor.config.json
           npx cap add android
