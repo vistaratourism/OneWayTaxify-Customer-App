@@ -1,0 +1,7 @@
+{
+  "appId": "com.onewayconnecttaxi.app",
+  "appName": "One Way Connect Taxi",
+  "webDir": "www",
+  "backgroundColor": "#ffffff",
+  "server": { "androidScheme": "https" }
+}
