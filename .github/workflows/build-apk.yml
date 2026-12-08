@@ -16,7 +16,7 @@ jobs:
       - name: Prepare files
         run: |
           mkdir -p www assets
-          cp OneWayConnectTaxi-App.html www/index.html
+          cp "OneWayConnectTaxi-App (8).html" www/index.html
           cp icon-only.png assets/icon-only.png
       - run: npm install
       - run: npx cap add android
