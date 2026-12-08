@@ -1,4 +1,4 @@
-name: Build OneWayTaxify Customer APK
+name: Build OneWayConnect Taxi APK
 
 on:
   workflow_dispatch:
@@ -29,13 +29,15 @@ jobs:
 
       - name: Prepare app
         run: |
-          mkdir -p www
+          mkdir -p www assets
           cp "OneWayConnectTaxi-App (8).html" www/index.html
+          cp icon-only.png assets/icon-only.png
           npm init -y
           npm install @capacitor/core@7 @capacitor/android@7 @capacitor/push-notifications@7
-          npm install --save-dev @capacitor/cli@7
-          echo '{"appId":"com.onewaytaxify.customer","appName":"OneWayTaxify Customer","webDir":"www"}' > capacitor.config.json
+          npm install --save-dev @capacitor/cli@7 @capacitor/assets
+          echo '{"appId":"com.onewaytaxify.customer","appName":"OneWayConnect Taxi","webDir":"www"}' > capacitor.config.json
           npx cap add android
+          npx capacitor-assets generate --android --iconBackgroundColor '#ffffff' --iconBackgroundColorDark '#ffffff'
           npx cap sync android
 
       - name: Build APK
@@ -47,5 +49,5 @@ jobs:
       - name: Upload Customer APK
         uses: actions/upload-artifact@v4
         with:
-          name: OneWayTaxify-Customer-APK
+          name: OneWayConnectTaxi-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
